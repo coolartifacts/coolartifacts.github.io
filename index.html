@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cool Artifacts — an AI product studio: generative film and on-device assistants</title>
-  <meta name="description" content="Cool Artifacts SAS is a French AI company. We build Trameo, a generative-film platform running CUDA diffusion models, and Secretary, an on-device vision and language assistant. MoveMouse, our Bluetooth utility, ships today.">
+  <title>Cool Artifacts — on-device assistants, generative film and secure infrastructure</title>
+  <meta name="description" content="Cool Artifacts SAS is a French AI company. We build Trameo, a generative-film platform running CUDA diffusion models, and Secretary, an on-device vision and language assistant, and develop qed8s and qedsweeper for secure, low-maintenance infrastructure.">
   <link rel="canonical" href="https://coolartifacts.io/" />
   <link rel="icon" href="/logo.png" type="image/png" />
 
@@ -12,9 +12,9 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Cool Artifacts" />
   <meta property="og:title" content="Cool Artifacts — an AI product studio" />
-  <meta property="og:description" content="Generative film with Trameo, on-device AI assistance with Secretary, from Viroflay, France. MoveMouse, our Bluetooth utility, ships today." />
+  <meta property="og:description" content="Generative film with Trameo, on-device AI assistance with Secretary, and secure, low-maintenance infrastructure with qed8s, from Viroflay, France." />
   <meta property="og:url" content="https://coolartifacts.io/" />
-  <meta property="og:image" content="https://coolartifacts.io/movemouse/og-image.jpg" />
+  <meta property="og:image" content="https://coolartifacts.io/logo.png" />
 
   <script type="application/ld+json">
   {
@@ -26,7 +26,7 @@
     "industry": "Artificial Intelligence",
     "url": "https://coolartifacts.io",
     "logo": "https://coolartifacts.io/logo.png",
-    "description": "French AI company building Trameo, a generative-film platform running CUDA diffusion models, and Secretary, an on-device vision and language assistant. Makers of MoveMouse.",
+    "description": "French AI company building Trameo, a generative-film platform running CUDA diffusion models, and Secretary, an on-device vision and language assistant. Develops qed8s and qedsweeper for secure, low-maintenance infrastructure.",
     "email": "contact@coolartifacts.io",
     "address": {
       "@type": "PostalAddress",
@@ -42,7 +42,6 @@
       --fg: #e8eaed;
       --muted: #9aa0aa;
       --accent: #5b8cff;
-      --live: #46d17f;
     }
     * { box-sizing: border-box; }
     body {
@@ -78,9 +77,9 @@
       border: 1px solid var(--accent);
       border-radius: 999px;
     }
-    /* "Shipping" should not look the same as "In development" at a glance. */
-    .badge.live { color: var(--live); border-color: var(--live); }
+    .card h3 { margin: 24px 0 4px; font-size: 1.05rem; }
     .card p { color: var(--muted); margin: 0 0 16px; }
+    .card p a { color: var(--accent); }
     a.btn {
       display: inline-block;
       background: var(--accent);
@@ -93,7 +92,7 @@
     a.btn:hover { opacity: 0.9; }
     a.more {
       display: inline-block;
-      margin-left: 16px;
+      margin-right: 16px;
       color: var(--accent);
       text-decoration: none;
       font-weight: 600;
@@ -122,26 +121,12 @@
           An AI assistant that understands what is on your screen and can act on
           it — perception first, then control. Its vision and language models run
           on the device and at the edge, so the work stays where your data already
-          is.
+          is. A first building block, controlling a PC from a phone over Bluetooth,
+          exists as a small app, <a href="/movemouse/">MoveMouse</a>.
         </p>
         <a class="btn" href="mailto:contact@coolartifacts.io?subject=Secretary">
           Get in touch
         </a>
-      </section>
-
-      <section class="card">
-        <h2>MoveMouse <span class="badge live">Shipping</span></h2>
-        <p>
-          The first piece of Secretary to ship on its own. Teaching an assistant to
-          drive a PC meant first solving how a phone talks to one — and that part
-          turned out to be worth releasing by itself. MoveMouse turns your Android
-          phone into a wireless Bluetooth mouse, keyboard and mouse jiggler for any
-          PC — no drivers, no dongle, just pair and control.
-        </p>
-        <a class="btn" href="https://play.google.com/store/apps/details?id=io.coolartifacts.movemouse">
-          View on Google Play
-        </a>
-        <a class="more" href="/movemouse/">Visit the MoveMouse page &rarr;</a>
       </section>
 
       <section class="card">
@@ -161,16 +146,43 @@
       </section>
 
       <section class="card">
+        <h2>Secure, low-maintenance infrastructure <span class="badge">In development</span></h2>
+        <p>
+          Much of the work of running servers is reacting to the next security hole.
+          We aim for infrastructure that needs less of it: keep the parts that matter
+          for security small, prove them mathematically, and treat everything else as
+          potentially hostile. Both projects are open source.
+        </p>
+        <h3>qed8s</h3>
+        <p>
+          A container platform on the seL4 microkernel, designed so that workloads of
+          different owners can share the same hardware and only the owners decide what
+          runs. Its security is meant to be proven end to end. Today it is a design
+          draft, open for review and contributors.
+        </p>
+        <h3>qedsweeper</h3>
+        <p>
+          A tool that checks such designs. It searches every state a model can reach on
+          a GPU, and a small separate checker confirms the result. It either proves a
+          property of the model or shows a concrete attack. It has already found two
+          flaws in the design of qed8s before any code was written. Research prototype,
+          with a paper draft.
+        </p>
+        <a class="more" href="https://github.com/coolartifacts/qed8s">qed8s on GitHub &rarr;</a>
+        <a class="more" href="https://github.com/coolartifacts/qedsweeper">qedsweeper on GitHub &rarr;</a>
+      </section>
+
+      <section class="card">
         <h2>About us</h2>
         <p>
           Cool Artifacts SAS is an AI startup based in Viroflay, France, on a
-          mission to empower people in the age of AI. We build across two lines:
+          mission to empower people in the age of AI. We build across three lines:
           <strong>Secretary</strong>, an AI assistant that perceives and helps
-          operate your devices — MoveMouse, which turns a phone into a wireless
-          controller for your PC, is its first spinoff to ship — and
-          <strong>Trameo</strong>, a generative-film platform reinventing how people
-          communicate and share ideas, through living, AI-generated audiovisual
-          content.
+          operate your devices; <strong>Trameo</strong>, a generative-film platform
+          reinventing how people communicate and share ideas, through living,
+          AI-generated audiovisual content; and <strong>qed8s</strong> with
+          <strong>qedsweeper</strong>, secure infrastructure that needs little
+          maintenance.
         </p>
       </section>
     </main>
